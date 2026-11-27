@@ -1205,7 +1205,8 @@ const UgaaiList = () => {
  
             @page { 
               size: A4 portrait; 
-              margin: 10mm; 
+              margin: 5mm; 
+padding:10mm;
             } 
  
             .ashok-chakra { 
