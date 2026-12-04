@@ -1,6 +1,6 @@
 
-
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   Container,
@@ -56,7 +56,6 @@ const Contact = () => {
     setSubmitted(false);
     setError("");
 
-    // Mobile validation
     const mobileRegex = /^[6-9]\d{9}$/;
 
     if (!mobileRegex.test(formData.mobile)) {
@@ -74,11 +73,16 @@ const Contact = () => {
       return;
     }
 
+    if (!formData.subject) {
+      setError("कृपया संदेश का विषय चुनें।");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      // अभी यह frontend-only submission है।
-      // Backend API जुड़ने पर यहां axios POST request लगाएं।
+      // अभी Frontend-only submission है।
+      // Backend API बाद में यहां connect करें।
 
       console.log("Contact Form Data:", {
         ...formData,
@@ -107,7 +111,7 @@ const Contact = () => {
   return (
     <div className="bg-light">
 
-      {/* ================= HERO SECTION ================= */}
+      {/* HERO SECTION */}
 
       <section className="bg-dark text-white py-5">
         <Container>
@@ -136,14 +140,14 @@ const Contact = () => {
         </Container>
       </section>
 
-      {/* ================= CONTACT SECTION ================= */}
+      {/* CONTACT SECTION */}
 
       <section className="py-5">
         <Container>
 
           <Row className="g-4">
 
-            {/* ================= CONTACT INFORMATION ================= */}
+            {/* CONTACT INFORMATION */}
 
             <Col lg={5}>
 
@@ -328,9 +332,29 @@ const Contact = () => {
 
               </div>
 
+              {/* INTERNAL NAVIGATION */}
+
+              <div className="mt-4 d-flex gap-3 flex-wrap">
+
+                <Link
+                  to="/"
+                  className="btn btn-outline-primary"
+                >
+                  Home
+                </Link>
+
+                <Link
+                  to="/about"
+                  className="btn btn-outline-primary"
+                >
+                  हमारे बारे में
+                </Link>
+
+              </div>
+
             </Col>
 
-            {/* ================= CONTACT FORM ================= */}
+            {/* CONTACT FORM */}
 
             <Col lg={7}>
 
@@ -385,7 +409,6 @@ const Contact = () => {
                     <Row>
 
                       <Col md={6}>
-
                         <Form.Group className="mb-3">
 
                           <Form.Label className="fw-semibold">
@@ -405,11 +428,9 @@ const Contact = () => {
                           />
 
                         </Form.Group>
-
                       </Col>
 
                       <Col md={6}>
-
                         <Form.Group className="mb-3">
 
                           <Form.Label className="fw-semibold">
@@ -439,7 +460,6 @@ const Contact = () => {
                           />
 
                         </Form.Group>
-
                       </Col>
 
                     </Row>
@@ -449,7 +469,6 @@ const Contact = () => {
                     <Row>
 
                       <Col md={6}>
-
                         <Form.Group className="mb-3">
 
                           <Form.Label className="fw-semibold">
@@ -467,11 +486,9 @@ const Contact = () => {
                           />
 
                         </Form.Group>
-
                       </Col>
 
                       <Col md={6}>
-
                         <Form.Group className="mb-3">
 
                           <Form.Label className="fw-semibold">
@@ -485,31 +502,14 @@ const Contact = () => {
                             className="py-2"
                             required
                           >
-
-                            <option value="">
-                              विषय चुनें
-                            </option>
-
-                            <option value="कार्यक्रम">
-                              कार्यक्रम से संबंधित
-                            </option>
-
-                            <option value="सुझाव">
-                              सुझाव
-                            </option>
-
-                            <option value="शिकायत">
-                              शिकायत
-                            </option>
-
-                            <option value="अन्य">
-                              अन्य
-                            </option>
-
+                            <option value="">विषय चुनें</option>
+                            <option value="कार्यक्रम">कार्यक्रम से संबंधित</option>
+                            <option value="सुझाव">सुझाव</option>
+                            <option value="शिकायत">शिकायत</option>
+                            <option value="अन्य">अन्य</option>
                           </Form.Select>
 
                         </Form.Group>
-
                       </Col>
 
                     </Row>
@@ -585,10 +585,9 @@ const Contact = () => {
         </Container>
       </section>
 
-      {/* ================= MAP / LOCATION ================= */}
+      {/* GOOGLE MAPS */}
 
       <section className="pb-5">
-
         <Container>
 
           <Card className="border-0 shadow rounded-4 overflow-hidden">
@@ -616,6 +615,7 @@ const Contact = () => {
                   </p>
 
                   <Button
+                    as="a"
                     variant="primary"
                     href="https://maps.app.goo.gl/NhUN6ScQTva2w5da7"
                     target="_blank"
@@ -634,13 +634,11 @@ const Contact = () => {
           </Card>
 
         </Container>
-
       </section>
 
-      {/* ================= FOOTER MESSAGE ================= */}
+      {/* FOOTER MESSAGE */}
 
       <section className="bg-primary text-white py-5">
-
         <Container>
 
           <Row className="align-items-center">
@@ -659,17 +657,14 @@ const Contact = () => {
             </Col>
 
             <Col md={4} className="text-md-end mt-3 mt-md-0">
-
               <span className="fs-1">
                 ⚖️ 📚 🤝 🇮🇳
               </span>
-
             </Col>
 
           </Row>
 
         </Container>
-
       </section>
 
     </div>
