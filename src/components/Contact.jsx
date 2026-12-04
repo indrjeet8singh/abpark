@@ -13,15 +13,28 @@ import {
   Spinner,
 } from "react-bootstrap";
 
+// Footer.jsx में पहले से इस्तेमाल की गई Icon Libraries
 import {
-  FaInstagram,
-  FaYoutube,
-  FaFacebook,
-  FaXTwitter,
-  FaPhone,
-  FaEnvelope,
-  FaMapMarkerAlt,
+  IoHome,
+  IoLocationSharp,
+  IoCall,
+  IoMail,
+} from "react-icons/io5";
+
+import { FcGallery } from "react-icons/fc";
+import { IoIosPeople } from "react-icons/io";
+import { RiLoginCircleFill } from "react-icons/ri";
+
+import {
+  FaInfoCircle,
+  FaUserFriends,
   FaPaperPlane,
+} from "react-icons/fa";
+
+import {
+  FaFacebook,
+  FaYoutube,
+  FaInstagram,
 } from "react-icons/fa6";
 
 const Contact = () => {
@@ -112,7 +125,6 @@ const Contact = () => {
     <div className="bg-light">
 
       {/* HERO SECTION */}
-
       <section className="bg-dark text-white py-5">
         <Container>
           <Row className="align-items-center">
@@ -133,7 +145,9 @@ const Contact = () => {
             </Col>
 
             <Col lg={4} className="text-lg-end mt-4 mt-lg-0">
-              <div className="display-1">📞</div>
+              <div className="display-1">
+                <IoCall />
+              </div>
             </Col>
 
           </Row>
@@ -141,18 +155,14 @@ const Contact = () => {
       </section>
 
       {/* CONTACT SECTION */}
-
       <section className="py-5">
         <Container>
-
           <Row className="g-4">
 
             {/* CONTACT INFORMATION */}
-
             <Col lg={5}>
 
               <div className="mb-4">
-
                 <span className="badge bg-primary px-3 py-2 mb-3">
                   संपर्क जानकारी
                 </span>
@@ -166,14 +176,11 @@ const Contact = () => {
                   पार्क से संबंधित जानकारी एवं सुझाव के लिए
                   आप हमसे संपर्क कर सकते हैं।
                 </p>
-
               </div>
 
               {/* ADDRESS */}
-
               <Card className="border-0 shadow-sm rounded-4 mb-3">
                 <Card.Body className="p-4">
-
                   <div className="d-flex align-items-center">
 
                     <div
@@ -184,7 +191,7 @@ const Contact = () => {
                         fontSize: "24px",
                       }}
                     >
-                      <FaMapMarkerAlt className="text-primary" />
+                      <IoLocationSharp className="text-primary" />
                     </div>
 
                     <div>
@@ -202,15 +209,12 @@ const Contact = () => {
                     </div>
 
                   </div>
-
                 </Card.Body>
               </Card>
 
               {/* PHONE */}
-
               <Card className="border-0 shadow-sm rounded-4 mb-3">
                 <Card.Body className="p-4">
-
                   <div className="d-flex align-items-center">
 
                     <div
@@ -221,7 +225,7 @@ const Contact = () => {
                         fontSize: "24px",
                       }}
                     >
-                      <FaPhone className="text-success" />
+                      <IoCall className="text-success" />
                     </div>
 
                     <div>
@@ -236,15 +240,12 @@ const Contact = () => {
                     </div>
 
                   </div>
-
                 </Card.Body>
               </Card>
 
               {/* EMAIL */}
-
               <Card className="border-0 shadow-sm rounded-4 mb-3">
                 <Card.Body className="p-4">
-
                   <div className="d-flex align-items-center">
 
                     <div
@@ -255,7 +256,7 @@ const Contact = () => {
                         fontSize: "24px",
                       }}
                     >
-                      <FaEnvelope className="text-danger" />
+                      <IoMail className="text-danger" />
                     </div>
 
                     <div>
@@ -270,12 +271,10 @@ const Contact = () => {
                     </div>
 
                   </div>
-
                 </Card.Body>
               </Card>
 
               {/* SOCIAL MEDIA */}
-
               <div className="mt-4">
 
                 <h5 className="fw-bold mb-3">
@@ -307,17 +306,6 @@ const Contact = () => {
                   </a>
 
                   <a
-                    href="https://x.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X"
-                    className="btn btn-dark rounded-circle d-flex align-items-center justify-content-center"
-                    style={{ width: "46px", height: "46px" }}
-                  >
-                    <FaXTwitter size={19} />
-                  </a>
-
-                  <a
                     href="https://www.instagram.com/ambedkar_park_gangacholi?gwpx=MTRmdWNlOGY0b2R6N"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -328,42 +316,70 @@ const Contact = () => {
                     <FaInstagram size={21} />
                   </a>
 
-                </div>
+                  <a
+                    href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X"
+                    className="btn btn-dark rounded-pill px-3 d-flex align-items-center justify-content-center"
+                  >
+                    X
+                  </a>
 
+                </div>
               </div>
 
               {/* INTERNAL NAVIGATION */}
+              <div className="mt-4">
 
-              <div className="mt-4 d-flex gap-3 flex-wrap">
+                <h5 className="fw-bold mb-3">
+                  महत्वपूर्ण लिंक
+                </h5>
 
-                <Link
-                  to="/"
-                  className="btn btn-outline-primary"
-                >
-                  Home
-                </Link>
+                <div className="d-flex gap-2 flex-wrap">
 
-                <Link
-                  to="/about"
-                  className="btn btn-outline-primary"
-                >
-                  हमारे बारे में
-                </Link>
+                  <Link to="/" className="btn btn-outline-primary">
+                    <IoHome className="me-1" />
+                    होम
+                  </Link>
 
+                  <Link to="/about" className="btn btn-outline-primary">
+                    <FaInfoCircle className="me-1" />
+                    हमारे बारे में
+                  </Link>
+
+                  <Link to="/ambedkar" className="btn btn-outline-primary">
+                    <FaUserFriends className="me-1" />
+                    बाबासाहेब
+                  </Link>
+
+                  <Link to="/gallery" className="btn btn-outline-primary">
+                    <FcGallery className="me-1" />
+                    गैलरी
+                  </Link>
+
+                  <Link to="/committee" className="btn btn-outline-primary">
+                    <IoIosPeople className="me-1" />
+                    समिति
+                  </Link>
+
+                  <Link to="/login" className="btn btn-outline-primary">
+                    <RiLoginCircleFill className="me-1" />
+                    लॉगिन
+                  </Link>
+
+                </div>
               </div>
 
             </Col>
 
             {/* CONTACT FORM */}
-
             <Col lg={7}>
-
               <Card className="border-0 shadow rounded-4">
 
                 <Card.Body className="p-4 p-md-5">
 
                   <div className="mb-4">
-
                     <h3 className="fw-bold">
                       अपना संदेश भेजें
                     </h3>
@@ -371,11 +387,9 @@ const Contact = () => {
                     <p className="text-muted">
                       नीचे दिया गया फॉर्म भरकर हमें अपना संदेश भेजें।
                     </p>
-
                   </div>
 
                   {/* SUCCESS MESSAGE */}
-
                   {submitted && (
                     <Alert
                       variant="success"
@@ -390,7 +404,6 @@ const Contact = () => {
                   )}
 
                   {/* ERROR MESSAGE */}
-
                   {error && (
                     <Alert
                       variant="danger"
@@ -405,7 +418,6 @@ const Contact = () => {
                   <Form onSubmit={handleSubmit}>
 
                     {/* NAME + MOBILE */}
-
                     <Row>
 
                       <Col md={6}>
@@ -465,7 +477,6 @@ const Contact = () => {
                     </Row>
 
                     {/* EMAIL + SUBJECT */}
-
                     <Row>
 
                       <Col md={6}>
@@ -503,7 +514,9 @@ const Contact = () => {
                             required
                           >
                             <option value="">विषय चुनें</option>
-                            <option value="कार्यक्रम">कार्यक्रम से संबंधित</option>
+                            <option value="कार्यक्रम">
+                              कार्यक्रम से संबंधित
+                            </option>
                             <option value="सुझाव">सुझाव</option>
                             <option value="शिकायत">शिकायत</option>
                             <option value="अन्य">अन्य</option>
@@ -515,7 +528,6 @@ const Contact = () => {
                     </Row>
 
                     {/* MESSAGE */}
-
                     <Form.Group className="mb-4">
 
                       <Form.Label className="fw-semibold">
@@ -541,7 +553,6 @@ const Contact = () => {
                     </Form.Group>
 
                     {/* SUBMIT BUTTON */}
-
                     <Button
                       type="submit"
                       variant="primary"
@@ -575,23 +586,18 @@ const Contact = () => {
                   </Form>
 
                 </Card.Body>
-
               </Card>
-
             </Col>
 
           </Row>
-
         </Container>
       </section>
 
       {/* GOOGLE MAPS */}
-
       <section className="pb-5">
         <Container>
 
           <Card className="border-0 shadow rounded-4 overflow-hidden">
-
             <Card.Body className="p-0">
 
               <div
@@ -602,7 +608,7 @@ const Contact = () => {
                 <div>
 
                   <div className="display-3 mb-3 text-primary">
-                    <FaMapMarkerAlt />
+                    <IoLocationSharp />
                   </div>
 
                   <h3 className="fw-bold">
@@ -621,7 +627,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <FaMapMarkerAlt className="me-2" />
+                    <IoLocationSharp className="me-2" />
                     Google Maps पर देखें
                   </Button>
 
@@ -630,21 +636,18 @@ const Contact = () => {
               </div>
 
             </Card.Body>
-
           </Card>
 
         </Container>
       </section>
 
       {/* FOOTER MESSAGE */}
-
       <section className="bg-primary text-white py-5">
         <Container>
 
           <Row className="align-items-center">
 
             <Col md={8}>
-
               <h3 className="fw-bold">
                 आपका सुझाव हमारे लिए महत्वपूर्ण है।
               </h3>
@@ -653,7 +656,6 @@ const Contact = () => {
                 आइए मिलकर शिक्षा, समानता, सामाजिक न्याय और
                 भाईचारे के मूल्यों को आगे बढ़ाएं।
               </p>
-
             </Col>
 
             <Col md={4} className="text-md-end mt-3 mt-md-0">
