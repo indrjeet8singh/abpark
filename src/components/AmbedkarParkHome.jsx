@@ -424,7 +424,7 @@ const AmbedkarParkHome = () => {
           <section className="py-5">
             <div className="container">
               <div className="text-center mb-4">
-                <h2 className="fw-bold">अम्बेडकर पार्क गंगाचौली</h2>
+                <h1 className="fw-bold">गंगाचोली</h1>
                 <p className="text-muted">हमारे पार्क की एक झलक</p>
               </div>
 
