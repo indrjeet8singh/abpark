@@ -295,7 +295,7 @@ const Contact = () => {
                   </a>
 
                   <a
-                    href="https://youtube.com/@ambedkarparkgangacholi?si=sqCqW19W-w21exYE"
+                    href="https://youtube.com/@gangacholi"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
@@ -306,7 +306,7 @@ const Contact = () => {
                   </a>
 
                   <a
-                    href="https://www.instagram.com/ambedkar_park_gangacholi?gwpx=MTRmdWNlOGY0b2R6N"
+                    href="https://www.instagram.com/gangacholi_"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
