@@ -320,9 +320,9 @@ const UgaaiList = () => {
          .receipt {
   position: relative;
   width: 659px;
-  height: 994px;
-  margin: 0 auto;
-  padding: 5px;
+  height: 920px;
+  margin: auto;
+  padding: 15px;
   border: 2px solid #222;
   border-radius: 8px;
   overflow: hidden;
@@ -357,7 +357,7 @@ const UgaaiList = () => {
           .header h2 { margin: 8px 0 4px; font-size: 24px; }
           .header p { margin: 3px 0; }
           .receipt-title {
-            margin: 20px 0;
+            margin: 10px 0;
             text-align: center;
             font-size: 22px;
             font-weight: bold;
@@ -393,11 +393,11 @@ const UgaaiList = () => {
       <body>
         <div class="receipt">
           <div class="watermark">
-            <img src="https://i.ibb.co/qLBLDyLT/Parkwater-Mark.png" alt="" />
+            <img src="https://i.ibb.co/vb4HvGL/1000239238.png" alt="" />
           </div>
           <div class="content">
             <div class="header">
-              <img src="https://i.ibb.co/qLBLDyLT/Parkwater-Mark.png" alt="Ambedkar Park Logo" />
+              <img src="https://i.ibb.co/vb4HvGL/1000239238.png" alt="Ambedkar Park Logo" />
               <h2>अम्बेडकर पार्क गंगाचौली</h2>
               <p>गंगाचौली, उत्तर प्रदेश</p>
             </div>
