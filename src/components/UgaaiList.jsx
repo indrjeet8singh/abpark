@@ -319,7 +319,7 @@ const UgaaiList = () => {
           }
          .receipt {
   position: relative;
-  width: 759px;
+  width: 659px;
   height: 994px;
   margin: 0 auto;
   padding: 5px;
