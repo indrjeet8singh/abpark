@@ -421,7 +421,15 @@ const UgaaiList = () => {
             <div class="thank">धन्यवाद! आपका सहयोग अमूल्य है।</div>
           </div>
         </div>
-
+<div style="text-align:center; margin-top:15px;">
+  <p>वेबसाइट पर जाने के लिए QR Code स्कैन करें</p>
+  <img
+    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fdr-b-r-ambedkar-park-gangacholi-opcj.onrender.com%2F"
+    width="100"
+    height="100"
+    alt="Website QR Code"
+  />
+</div>
         <script>
           window.onload = function () {
             const images = Array.from(document.images);
