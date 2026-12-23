@@ -317,16 +317,16 @@ const UgaaiList = () => {
             background: #fff;
             font-family: Arial, "Noto Sans Devanagari", sans-serif;
           }
-          .receipt {
-            position: relative;
-            
-width:794px;
-height:1123px;
-            margin: 0 auto;
-            padding: 25px;
-            border: 2px solid #222;
-            border-radius: 8px;
-            overflow: hidden;
+         .receipt {
+  position: relative;
+  width: 559px;
+  height: 794px;
+  margin: 0 auto;
+  padding: 25px;
+  border: 2px solid #222;
+  border-radius: 8px;
+  overflow: hidden;
+
           }
           .watermark {
             position: absolute;
