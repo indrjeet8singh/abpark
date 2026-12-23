@@ -420,7 +420,7 @@ const UgaaiList = () => {
             </div>
             <div class="thank">धन्यवाद! आपका सहयोग अमूल्य है।</div>
           </div>
-        </div>
+        
 <div style="text-align:center; margin-top:15px;">
   <p>वेबसाइट पर जाने के लिए QR Code स्कैन करें</p>
   <img
@@ -429,6 +429,7 @@ const UgaaiList = () => {
     height="100"
     alt="Website QR Code"
   />
+</div>
 </div>
         <script>
           window.onload = function () {
