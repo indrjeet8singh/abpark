@@ -317,6 +317,10 @@ const UgaaiList = () => {
             background: #fff;
             font-family: Arial, "Noto Sans Devanagari", sans-serif;
           }
+.receiptbanner{
+margin-top:4px;
+width:auto;
+}
          .receipt {
   position: relative;
   width: 659px;
@@ -391,6 +395,9 @@ const UgaaiList = () => {
         </style>
       </head>
       <body>
+<div class="recieptbabner">
+            <img src="https://i.ibb.co/B5wDKT7N/1000240850.png" alt="" />
+          </div>
         <div class="receipt">
           <div class="watermark">
             <img src="https://i.ibb.co/vb4HvGL/1000239238.png" alt="" />
