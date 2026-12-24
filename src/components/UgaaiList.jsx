@@ -311,14 +311,14 @@ const UgaaiList = () => {
         <style>
           * { box-sizing: border-box; }
           body {
-            margin: 0;
+            margin: 10px;
             padding: 3px;
             color: #222;
             background: #fff;
             font-family: Arial, "Noto Sans Devanagari", sans-serif;
           }
 .receiptbanner{
-border:4px solid #666;
+border:2px solid #666;
 margin-top:4px;
 width:auto;
 }
