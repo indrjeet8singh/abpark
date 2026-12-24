@@ -302,161 +302,372 @@ const UgaaiList = () => {
 
     printWindow.document.open();
     printWindow.document.write(`
-      <!DOCTYPE html>
-      <html lang="hi">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Receipt - ${escapeHtml(item.name)}</title>
-        <style>
-          * { box-sizing: border-box; }
-          body {
-            margin: 10px;
-            padding: 3px;
-            color: #222;
-            background: #fff;
-            font-family: Arial, "Noto Sans Devanagari", sans-serif;
-          }
-.receiptbanner{
-border:2px solid #666;
-margin-top:4px;
-width:auto;
+
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Receipt - ${escapeHtml(item.name)}</title>
+
+<style>
+* {
+  box-sizing: border-box;
 }
-         .receipt {
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, "Noto Sans Devanagari", sans-serif;
+  color: #222;
+  background: #f0f0f0;
+}
+
+.receipt {
   position: relative;
-  width: 659px;
-  height: 920px;
-  margin: auto;
-  padding: 5px;
-  
-  border-radius: 8px;
+  width: 210mm;
+  height: 297mm;
+  margin: 15px auto;
+  padding: 10mm;
+  background: #fff;
+  border: 2px solid #444;
   overflow: hidden;
+}
 
-          }
-          .watermark {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-            z-index: 0;
-          }
-          .watermark img {
-            width: 280px;
-            height: 280px;
-            object-fit: contain;
-            opacity: .08;
-          }
-          .content { position: relative; z-index: 1; }
-          .header {
-            text-align: center;
-            padding-bottom: 14px;
-            border-bottom: 2px solid #222;
-          }
-          .header img {
-            width: 75px;
-            height: 75px;
-            object-fit: contain;
-          }
-          .header h2 { margin: 8px 0 4px; font-size: 24px; }
-          .header p { margin: 3px 0; }
-          .receipt-title {
-            margin: 10px 0;
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-            text-decoration: underline;
-          }
-          .receipt-no { text-align: right; font-weight: bold; }
-          table { width: 100%; margin-top: 15px; border-collapse: collapse; }
-          td { padding: 12px; border: 1px solid #777; font-size: 15px; }
-          td:first-child { width: 40%; font-weight: bold; }
-          .amount { color: #087b32; font-size: 20px; font-weight: bold; }
-          .footer {
-            display: flex;
-            justify-content: space-between;
-            gap: 25px;
-            margin-top: 75px;
-          }
-          .sign {
-            width: 45%;
-            padding-top: 8px;
-            border-top: 1px solid #222;
-            text-align: center;
-            font-size: 13px;
-          }
-          .thank { margin-top: 35px; text-align: center; font-weight: bold; }
-          @page { size: A5 portrait; margin: 10mm; }
-          @media print {
-            body { padding: 0; }
-            .receipt { max-width: none; border: 2px solid #222; }
-            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-          }
-        </style>
-      </head>
-      <body>
-<div class="recieptbabner">
-            <img src="https://i.ibb.co/B5wDKT7N/1000240850.png" alt="" />
-          </div>
-        <div class="receipt">
-          <div class="watermark">
-            <img src="https://i.ibb.co/vb4HvGL/1000239238.png" alt="" />
-          </div>
-          <div class="content">
-            <div class="header">
-              <img src="https://i.ibb.co/vb4HvGL/1000239238.png" alt="Ambedkar Park Logo" />
-              <h2>अम्बेडकर पार्क गंगाचौली</h2>
-              <p>गंगाचौली, उत्तर प्रदेश</p>
-            </div>
+.receiptbanner {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 12px;
+}
 
-            <div class="receipt-title">जमा राशि रसीद</div>
-            <div class="receipt-no">Receipt No: ${escapeHtml(receiptNumber)}</div>
+.receiptbanner img {
+  width: 100%;
+  max-height: 95px;
+  object-fit: contain;
+}
 
-            <table>
-              <tr><td>रसीद दिनांक</td><td>${escapeHtml(receiptDate)}</td></tr>
-              <tr><td>नाम</td><td>${escapeHtml(item.name || "-")}</td></tr>
-              <tr><td>पिता का नाम</td><td>${escapeHtml(item.fname || "-")}</td></tr>
-              <tr><td>जमा राशि</td><td class="amount">₹ ${amount.toLocaleString("en-IN")}</td></tr>
-              <tr><td>टिप्पणी</td><td>${escapeHtml(item.remark || "-")}</td></tr>
-              <tr><td>वर्ष</td><td>${escapeHtml(receiptYear)}</td></tr>
-            </table>
+.watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
 
-            <div class="footer">
-              <div class="sign">जमा करने वाले के हस्ताक्षर</div>
-              <div class="sign">प्रबंधक के हस्ताक्षर</div>
-            </div>
-            <div class="thank">धन्यवाद! आपका सहयोग अमूल्य है।</div>
-          </div>
-        
-<div style="text-align:center; margin-top:15px;">
-  <p>वेबसाइट पर जाने के लिए QR Code स्कैन करें</p>
-  <img
-    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fdr-b-r-ambedkar-park-gangacholi-opcj.onrender.com%2F"
-    width="100"
-    height="100"
-    alt="Website QR Code"
-  />
+.watermark img {
+  width: 110mm;
+  height: 110mm;
+  object-fit: contain;
+  opacity: 0.07;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 3px double #333;
+}
+
+.header img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.header h2 {
+  margin: 8px 0 5px;
+  font-size: 26px;
+  color: #173d70;
+}
+
+.header p {
+  margin: 3px 0;
+  font-size: 15px;
+}
+
+.receipt-title {
+  margin: 18px 0;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  color: #173d70;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.receipt-no {
+  text-align: right;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 14px 12px;
+  border: 1px solid #777;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+td:first-child {
+  width: 38%;
+  font-weight: bold;
+  background: #f1f3f7;
+}
+
+.amount {
+  color: #087b32;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 65px;
+}
+
+.sign {
+  width: 45%;
+  padding-top: 10px;
+  border-top: 1px solid #222;
+  text-align: center;
+  font-size: 14px;
+}
+
+.thank {
+  margin-top: 30px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #173d70;
+}
+
+.website-qr {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.website-qr img {
+  width: 90px;
+  height: 90px;
+}
+
+.website-qr p {
+  font-size: 12px;
+  margin: 5px;
+}
+
+@media screen and (max-width: 850px) {
+  .receipt {
+    width: 100%;
+    height: auto;
+    min-height: 297mm;
+    margin: 0;
+    padding: 18px;
+  }
+
+  td {
+    padding: 10px 7px;
+    font-size: 14px;
+  }
+
+  .header h2 {
+    font-size: 21px;
+  }
+}
+
+@media print {
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .receipt {
+    width: 210mm;
+    height: 297mm;
+    min-height: 0;
+    margin: 0;
+    padding: 10mm;
+    border: 2px solid #444;
+    border-radius: 0;
+    overflow: hidden;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+  <!-- Website Banner -->
+  <div class="receiptbanner">
+    <img
+      src="https://i.ibb.co/B5wDKT7N/1000240850.png"
+      alt="Ambedkar Park Banner"
+    />
+  </div>
+
+  <!-- Watermark -->
+  <div class="watermark">
+    <img
+      src="https://i.ibb.co/vb4HvGL/1000239238.png"
+      alt=""
+    />
+  </div>
+
+  <div class="content">
+
+    <!-- Header -->
+    <div class="header">
+      <img
+        src="https://i.ibb.co/vb4HvGL/1000239238.png"
+        alt="Ambedkar Park Logo"
+      />
+
+      <h2>अम्बेडकर पार्क गंगाचौली</h2>
+      <p>गंगाचौली, तहसील हसनपुर, जनपद अमरोहा, उत्तर प्रदेश</p>
+    </div>
+
+    <!-- Receipt Title -->
+    <div class="receipt-title">
+      जमा राशि रसीद
+    </div>
+
+    <div class="receipt-no">
+      Receipt No: ${escapeHtml(receiptNumber)}
+    </div>
+
+    <!-- Receipt Details -->
+    <table>
+      <tr>
+        <td>रसीद दिनांक</td>
+        <td>${escapeHtml(receiptDate)}</td>
+      </tr>
+
+      <tr>
+        <td>नाम</td>
+        <td>${escapeHtml(item.name || "-")}</td>
+      </tr>
+
+      <tr>
+        <td>पिता का नाम</td>
+        <td>${escapeHtml(item.fname || "-")}</td>
+      </tr>
+
+      <tr>
+        <td>जमा राशि</td>
+        <td class="amount">
+          ₹ ${amount.toLocaleString("en-IN")}
+        </td>
+      </tr>
+
+      <tr>
+        <td>टिप्पणी</td>
+        <td>${escapeHtml(item.remark || "-")}</td>
+      </tr>
+
+      <tr>
+        <td>वर्ष</td>
+        <td>${escapeHtml(receiptYear)}</td>
+      </tr>
+    </table>
+
+    <!-- Signatures -->
+    <div class="footer">
+      <div class="sign">
+        जमा करने वाले के हस्ताक्षर
+      </div>
+
+      <div class="sign">
+        प्रबंधक के हस्ताक्षर
+      </div>
+    </div>
+
+    <div class="thank">
+      धन्यवाद! आपका सहयोग अमूल्य है।
+    </div>
+
+    <!-- Website QR Code -->
+    <div class="website-qr">
+      <p>वेबसाइट पर जाने के लिए QR Code स्कैन करें</p>
+
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fdr-b-r-ambedkar-park-gangacholi-opcj.onrender.com%2F"
+        alt="Website QR Code"
+      />
+
+      <p>
+        dr-b-r-ambedkar-park-gangacholi-opcj.onrender.com
+      </p>
+    </div>
+
+  </div>
 </div>
-</div>
-        <script>
-          window.onload = function () {
-            const images = Array.from(document.images);
-            Promise.all(images.map((img) => {
-              if (img.complete) return Promise.resolve();
-              return new Promise((resolve) => {
-                img.onload = resolve;
-                img.onerror = resolve;
-              });
-            })).then(() => {
-              window.focus();
-              window.print();
-            });
-          };
-          window.onafterprint = function () { window.close(); };
-        </script>
-      </body>
-      </html>
+
+<script>
+window.onload = function () {
+
+  const images = Array.from(document.images);
+
+  Promise.all(images.map((img) => {
+
+    if (img.complete) {
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+      img.onload = resolve;
+      img.onerror = resolve;
+    });
+
+  })).then(() => {
+
+    window.focus();
+    window.print();
+
+  });
+
+};
+
+window.onafterprint = function () {
+  window.close();
+};
+</script>
+
+</body>
+</html>
     `);
     printWindow.document.close();
   };
